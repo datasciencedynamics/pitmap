@@ -1,6 +1,13 @@
 Changelog
 =========
 
+0.0.0a7
+-------
+
+- ``NURBSSurface``: tensor-product NURBS with the interpolation grid as control net, truncated-basis evaluation, per-node weights (2023 paper).
+- ``prism_volume`` and ``cut_fill``.
+- SciPy floor raised to 1.8.
+
 0.0.0a6
 -------
 

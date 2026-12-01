@@ -25,6 +25,8 @@ kernel-based interpolator added for comparison. Every interpolator shares one
    methods/nearest_region
    methods/sector_idw
    methods/polynomial_surface
+   methods/nurbs_surface
+   methods/volumes
    methods/variability
 
 .. toctree::
@@ -33,6 +35,7 @@ kernel-based interpolator added for comparison. Every interpolator shares one
 
    examples/sector_idw_synthetic
    examples/polynomial_synthetic
+   examples/nurbs_synthetic
 
 .. toctree::
    :maxdepth: 2
@@ -40,6 +43,8 @@ kernel-based interpolator added for comparison. Every interpolator shares one
 
    api/interpolation
    api/polynomial
+   api/nurbs
+   api/volume
    api/variability
 
 .. toctree::

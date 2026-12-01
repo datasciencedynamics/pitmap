@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Polygonal (nearest region) &mdash; pitmap 0.0.0a6 documentation</title>
+  <title>Polygonal (nearest region) &mdash; pitmap 0.0.0a7 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7e52a260" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/favicon.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=7f4c4833"></script>
+      <script src="../_static/documentation_options.js?v=db34cc2a"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -69,6 +69,13 @@
 <li class="toctree-l2"><a class="reference internal" href="polynomial_surface.html#parameters">Parameters</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="nurbs_surface.html">NURBS surface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nurbs_surface.html#basis-and-knot-vector">Basis and knot vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nurbs_surface.html#weights">Weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nurbs_surface.html#parameters">Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="volumes.html">Prism volumes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="variability.html">Spatial variability</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="variability.html#critical-correlation-radius">Critical correlation radius</a></li>
 </ul>
@@ -88,6 +95,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../examples/polynomial_synthetic.html#degree-sweep">Degree sweep</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/polynomial_synthetic.html#surfaces">Surfaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../examples/polynomial_synthetic.html#reference">Reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/nurbs_synthetic.html">NURBS surface and prism volumes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/nurbs_synthetic.html#the-paper-s-basis">The paper’s basis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/nurbs_synthetic.html#from-survey-points-to-a-surface">From survey points to a surface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/nurbs_synthetic.html#weights">Weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/nurbs_synthetic.html#volumes">Volumes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/nurbs_synthetic.html#reference">Reference</a></li>
 </ul>
 </li>
 </ul>
@@ -117,6 +132,21 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/polynomial.html#pitmap.core.polynomial.select_degree"><code class="docutils literal notranslate"><span class="pre">select_degree()</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../api/nurbs.html">NURBS surface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface"><code class="docutils literal notranslate"><span class="pre">NURBSSurface</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.fit_grid"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.fit_grid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.fit"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.fit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.predict"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.predict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.evaluate"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.evaluate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/volume.html">Volumes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/volume.html#pitmap.core.volume.prism_volume"><code class="docutils literal notranslate"><span class="pre">prism_volume()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/volume.html#pitmap.core.volume.cut_fill"><code class="docutils literal notranslate"><span class="pre">cut_fill()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../api/variability.html">Spatial variability</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../api/variability.html#pitmap.core.variability.autocorrelation"><code class="docutils literal notranslate"><span class="pre">autocorrelation()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/variability.html#pitmap.core.variability.lag1_autocorrelation"><code class="docutils literal notranslate"><span class="pre">lag1_autocorrelation()</span></code></a></li>
@@ -128,6 +158,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../about/contributors.html">Contributors/Maintainers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../about/changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a7">0.0.0a7</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a6">0.0.0a6</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a5">0.0.0a5</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a4">0.0.0a4</a></li>

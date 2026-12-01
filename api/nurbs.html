@@ -1,0 +1,310 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NURBS surface &mdash; pitmap 0.0.0a7 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7e52a260" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=db34cc2a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Volumes" href="volume.html" />
+    <link rel="prev" title="Polynomial surface" href="polynomial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started.html#quick-example">Quick example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started.html#interface">Interface</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Methods</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../methods/nearest_region.html">Polygonal (nearest region)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../methods/sector_idw.html">Sector inverse distance weighting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../methods/sector_idw.html#anisotropy">Anisotropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/sector_idw.html#parameters">Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../methods/polynomial_surface.html">Polynomial surface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../methods/polynomial_surface.html#adequacy">Adequacy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/polynomial_surface.html#parameters">Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../methods/nurbs_surface.html">NURBS surface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../methods/nurbs_surface.html#basis-and-knot-vector">Basis and knot vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/nurbs_surface.html#weights">Weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods/nurbs_surface.html#parameters">Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../methods/volumes.html">Prism volumes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../methods/variability.html">Spatial variability</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../methods/variability.html#critical-correlation-radius">Critical correlation radius</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sector_idw_synthetic.html">Sector IDW vs nearest region</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/sector_idw_synthetic.html#setup">Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/sector_idw_synthetic.html#surfaces-on-a-30-m-grid">Surfaces on a 30 m grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/sector_idw_synthetic.html#error-vs-grid-step">Error vs grid step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/sector_idw_synthetic.html#error-vs-number-of-survey-points">Error vs number of survey points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/sector_idw_synthetic.html#reference">Reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/polynomial_synthetic.html">Polynomial surface and adequacy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/polynomial_synthetic.html#degree-sweep">Degree sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/polynomial_synthetic.html#surfaces">Surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/polynomial_synthetic.html#reference">Reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/nurbs_synthetic.html">NURBS surface and prism volumes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples/nurbs_synthetic.html#the-paper-s-basis">The paper’s basis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/nurbs_synthetic.html#from-survey-points-to-a-surface">From survey points to a surface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/nurbs_synthetic.html#weights">Weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/nurbs_synthetic.html#volumes">Volumes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/nurbs_synthetic.html#reference">Reference</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Classes, Attributes, &amp; Methods</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="interpolation.html">Interpolators</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="interpolation.html#pitmap.core.interpolation.NearestRegion"><code class="docutils literal notranslate"><span class="pre">NearestRegion</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interpolation.html#pitmap.core.interpolation.NearestRegion.fit"><code class="docutils literal notranslate"><span class="pre">NearestRegion.fit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="interpolation.html#pitmap.core.interpolation.NearestRegion.predict"><code class="docutils literal notranslate"><span class="pre">NearestRegion.predict()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="interpolation.html#pitmap.core.interpolation.SectorIDW"><code class="docutils literal notranslate"><span class="pre">SectorIDW</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interpolation.html#pitmap.core.interpolation.SectorIDW.fit"><code class="docutils literal notranslate"><span class="pre">SectorIDW.fit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="interpolation.html#pitmap.core.interpolation.SectorIDW.predict"><code class="docutils literal notranslate"><span class="pre">SectorIDW.predict()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="polynomial.html">Polynomial surface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="polynomial.html#pitmap.core.polynomial.PolynomialSurface"><code class="docutils literal notranslate"><span class="pre">PolynomialSurface</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="polynomial.html#pitmap.core.polynomial.PolynomialSurface.fit"><code class="docutils literal notranslate"><span class="pre">PolynomialSurface.fit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="polynomial.html#pitmap.core.polynomial.PolynomialSurface.predict"><code class="docutils literal notranslate"><span class="pre">PolynomialSurface.predict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="polynomial.html#pitmap.core.polynomial.PolynomialSurface.adequacy"><code class="docutils literal notranslate"><span class="pre">PolynomialSurface.adequacy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="polynomial.html#pitmap.core.polynomial.PolynomialSurface.is_adequate"><code class="docutils literal notranslate"><span class="pre">PolynomialSurface.is_adequate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="polynomial.html#pitmap.core.polynomial.select_degree"><code class="docutils literal notranslate"><span class="pre">select_degree()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">NURBS surface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#pitmap.core.nurbs.NURBSSurface"><code class="docutils literal notranslate"><span class="pre">NURBSSurface</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pitmap.core.nurbs.NURBSSurface.fit_grid"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.fit_grid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pitmap.core.nurbs.NURBSSurface.fit"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.fit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pitmap.core.nurbs.NURBSSurface.predict"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.predict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pitmap.core.nurbs.NURBSSurface.evaluate"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.evaluate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="volume.html">Volumes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="volume.html#pitmap.core.volume.prism_volume"><code class="docutils literal notranslate"><span class="pre">prism_volume()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="volume.html#pitmap.core.volume.cut_fill"><code class="docutils literal notranslate"><span class="pre">cut_fill()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="variability.html">Spatial variability</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="variability.html#pitmap.core.variability.autocorrelation"><code class="docutils literal notranslate"><span class="pre">autocorrelation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="variability.html#pitmap.core.variability.lag1_autocorrelation"><code class="docutils literal notranslate"><span class="pre">lag1_autocorrelation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="variability.html#pitmap.core.variability.critical_radius"><code class="docutils literal notranslate"><span class="pre">critical_radius()</span></code></a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About pitmap</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/contributors.html">Contributors/Maintainers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a7">0.0.0a7</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a6">0.0.0a6</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a5">0.0.0a5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a4">0.0.0a4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a3">0.0.0a3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a2">0.0.0a2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a1">0.0.0a1</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../about/references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">pitmap</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">NURBS surface</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/nurbs.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-pitmap.core.nurbs">
+<span id="nurbs-surface"></span><h1>NURBS surface<a class="headerlink" href="#module-pitmap.core.nurbs" title="Link to this heading"></a></h1>
+<p>Tensor-product NURBS surface over a regular control grid.</p>
+<p>Implements the surface of Zelensky &amp; Lysenko (2023), eqs. 10-11: a B-spline
+surface whose control net is the regular interpolation grid, evaluated with
+the truncated basis (only the <code class="docutils literal notranslate"><span class="pre">order</span></code> basis functions that are non-zero at a
+parameter value) and an arbitrary parameter step, so the surface is smooth
+even with few control points.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pitmap.core.nurbs.NURBSSurface">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pitmap.core.nurbs.</span></span><span class="sig-name descname"><span class="pre">NURBSSurface</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pitmap/core/nurbs.html#NURBSSurface"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pitmap.core.nurbs.NURBSSurface" title="Link to this definition"></a></dt>
+<dd><p>NURBS surface with the interpolation grid as control net.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fit(xy,</span> <span class="pre">z)</span></code> first builds a regular grid of step <code class="docutils literal notranslate"><span class="pre">grid_step</span></code> over the
+survey points with <code class="docutils literal notranslate"><span class="pre">base</span></code> (any pitmap interpolator; nearest region by
+default so every node is covered) and uses the grid values as the control
+points. <code class="docutils literal notranslate"><span class="pre">predict</span></code> evaluates the smoothed surface at arbitrary locations;
+<code class="docutils literal notranslate"><span class="pre">evaluate</span></code> samples it on a parameter grid, which is how the original
+system draws it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>order</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Spline order m (degree m - 1). 4 is cubic, the paper’s choice.</p></li>
+<li><p><strong>grid_step</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Spacing of the control grid in the units of <code class="docutils literal notranslate"><span class="pre">xy</span></code>.</p></li>
+<li><p><strong>base</strong> – Interpolator used to fill the control grid. Default <code class="docutils literal notranslate"><span class="pre">NearestRegion()</span></code>.</p></li>
+<li><p><strong>weights</strong> (<em>Optional</em><em>[</em><em>np.ndarray</em><em>]</em>) – Optional (ny, nx) array of control-point weights w_ik. Equal weights
+give a plain B-spline; raising one weight pulls the surface toward
+that node, which the paper uses to model bench edges.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pitmap.core.nurbs.NURBSSurface.fit_grid">
+<span class="sig-name descname"><span class="pre">fit_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x_axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pitmap/core/nurbs.html#NURBSSurface.fit_grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pitmap.core.nurbs.NURBSSurface.fit_grid" title="Link to this definition"></a></dt>
+<dd><p>Use an existing regular grid as the control net.</p>
+<p><code class="docutils literal notranslate"><span class="pre">z_grid</span></code> has shape (len(y_axis), len(x_axis)) like <code class="docutils literal notranslate"><span class="pre">numpy.meshgrid</span></code>
+output. NaN nodes are filled from their nearest finite node.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#pitmap.core.nurbs.NURBSSurface" title="pitmap.core.nurbs.NURBSSurface"><em>NURBSSurface</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pitmap.core.nurbs.NURBSSurface.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pitmap/core/nurbs.html#NURBSSurface.fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pitmap.core.nurbs.NURBSSurface.fit" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#pitmap.core.nurbs.NURBSSurface" title="pitmap.core.nurbs.NURBSSurface"><em>NURBSSurface</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pitmap.core.nurbs.NURBSSurface.predict">
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xy</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pitmap/core/nurbs.html#NURBSSurface.predict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pitmap.core.nurbs.NURBSSurface.predict" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pitmap.core.nurbs.NURBSSurface.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pitmap/core/nurbs.html#NURBSSurface.evaluate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pitmap.core.nurbs.NURBSSurface.evaluate" title="Link to this definition"></a></dt>
+<dd><p>Sample the surface on a parameter grid with the given step.</p>
+<p>Returns (X, Y, Z) 2-D arrays. <code class="docutils literal notranslate"><span class="pre">step</span></code> is in parameter units, so 0.1
+gives ten samples per control-grid cell, the paper’s example.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Tuple" title="(in Python v3.15)"><em>Tuple</em></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="polynomial.html" class="btn btn-neutral float-left" title="Polynomial surface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="volume.html" class="btn btn-neutral float-right" title="Volumes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Data Science Dynamics.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
