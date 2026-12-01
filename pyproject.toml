@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pitmap"
-version = "0.0.0a6"
+version = "0.0.0a7"
 description = "Surface construction from scattered survey points for open-pit mine surveying: polygonal, sector IDW, polynomial, NURBS and kernel interpolators, with prism volumes."
 readme = "README.md"
 requires-python = ">=3.8"
@@ -19,7 +19,7 @@ classifiers = [
 ]
 dependencies = [
     "numpy>=1.20",
-    "scipy>=1.7",
+    "scipy>=1.8",
 ]
 
 [project.urls]

@@ -4,9 +4,10 @@ from pitmap.synthetic import grid, sample_survey_points, true_surface
 
 
 def test_rim_higher_than_floor():
-    assert true_surface(np.array([480.0]), np.array([0.0]))[0] > true_surface(
-        np.array([0.0]), np.array([0.0])
-    )[0]
+    assert (
+        true_surface(np.array([480.0]), np.array([0.0]))[0]
+        > true_surface(np.array([0.0]), np.array([0.0]))[0]
+    )
 
 
 def test_sampling_is_reproducible():

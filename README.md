@@ -25,16 +25,16 @@ Documentation: https://datasciencedynamics.com/pitmap/
 | `NearestRegion` | Polygonal (nearest-region / Thiessen) surface | Zelensky & Lysenko (2023) |
 | `SectorIDW` | Sector-constrained inverse distance weighting, optional anisotropy via critical correlation radius | Zelenskyi et al. (2020); Zelensky & Donchenko (2025) |
 | `PolynomialSurface` | Bivariate least-squares polynomial up to degree 5, with adequacy statistics | Zelenskyi et al. (2020); Zelensky & Donchenko (2025) |
-| `NURBSSurface` | Tensor-product NURBS smoother over an interpolated grid | Zelensky & Lysenko (2023) |
+| `NURBSSurface` | Tensor-product NURBS surface with the interpolation grid as control net, truncated-basis evaluation, per-node weights | Zelensky & Lysenko (2023) |
 | `KernelSurface` | SVR / Gaussian process with the critical correlation radius as default length scale | this package |
 
 Utilities: `autocorrelation()`, `lag1_autocorrelation()` and
 `critical_radius()` (spatial autocorrelation function and the critical
-correlation radius) and `prism_volume()` (volume between surfaces by unit
-prisms). `pitmap.synthetic` generates a terraced test pit.
+correlation radius); `prism_volume()` and `cut_fill()` (volumes between
+gridded surfaces by unit prisms). `pitmap.synthetic` generates a terraced
+test pit.
 
-Implemented so far: `NearestRegion`, `SectorIDW`, `PolynomialSurface`,
-`select_degree`, the autocorrelation utilities.
+Implemented so far: everything above except `KernelSurface`.
 
 ## Install
 
