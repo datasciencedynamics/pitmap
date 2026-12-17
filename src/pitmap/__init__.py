@@ -1,5 +1,7 @@
 """pitmap: surface construction from scattered survey points."""
 
+from importlib.metadata import PackageNotFoundError, version
+
 from pitmap.core.interpolation import NearestRegion, SectorIDW
 from pitmap.core.nurbs import NURBSSurface
 from pitmap.core.polynomial import PolynomialSurface, select_degree
@@ -22,4 +24,8 @@ __all__ = [
     "prism_volume",
     "cut_fill",
 ]
-__version__ = "0.0.0a7"
+
+try:
+    __version__ = version("pitmap")
+except PackageNotFoundError:  # running from a source tree that is not installed
+    __version__ = "unknown"

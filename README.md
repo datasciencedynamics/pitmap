@@ -9,9 +9,8 @@ Surface construction from scattered survey points for open-pit mine surveying.
 
 `pitmap` is a Python implementation of the surface-modeling methods used in
 the automated geological and mine-surveying support system developed at the
-State University of Economics and Technology (Kryvyi Rih, Ukraine), with a
-kernel-based interpolator added for comparison. All methods share one
-`fit` / `predict` interface.
+State University of Economics and Technology (Kryvyi Rih, Ukraine). All
+methods share one `fit` / `predict` interface.
 
 > **Status:** pre-alpha. The API will change. Nothing here is ready for
 > production use yet.
@@ -26,15 +25,13 @@ Documentation: https://datasciencedynamics.com/pitmap/
 | `SectorIDW` | Sector-constrained inverse distance weighting, optional anisotropy via critical correlation radius | Zelenskyi et al. (2020); Zelensky & Donchenko (2025) |
 | `PolynomialSurface` | Bivariate least-squares polynomial up to degree 5, with adequacy statistics | Zelenskyi et al. (2020); Zelensky & Donchenko (2025) |
 | `NURBSSurface` | Tensor-product NURBS surface with the interpolation grid as control net, truncated-basis evaluation, per-node weights | Zelensky & Lysenko (2023) |
-| `KernelSurface` | SVR / Gaussian process with the critical correlation radius as default length scale | this package |
+| `KernelSurface` (planned) | SVR / Gaussian process with the critical correlation radius as default length scale | this package |
 
 Utilities: `autocorrelation()`, `lag1_autocorrelation()` and
 `critical_radius()` (spatial autocorrelation function and the critical
 correlation radius); `prism_volume()` and `cut_fill()` (volumes between
 gridded surfaces by unit prisms). `pitmap.synthetic` generates a terraced
 test pit.
-
-Implemented so far: everything above except `KernelSurface`.
 
 ## Install
 
@@ -56,13 +53,30 @@ model.predict(np.array([[2.0, 1.0], [9.0, 9.0]]))
 # array([100., 103.])
 ```
 
+From survey points to a volume: fit a smooth surface, sample it on an even
+grid, and compare it with a design surface.
+
+```python
+from pitmap import NURBSSurface, cut_fill
+from pitmap.synthetic import sample_survey_points
+
+xy, z = sample_survey_points(400, seed=0)        # synthetic terraced pit
+surface = NURBSSurface(grid_step=50.0).fit(xy, z)
+X, Y, Z = surface.grid(step=10.0)                # evenly spaced, 10 m cells
+
+design = Z.min() + 20.0                          # flat design level
+cut, fill = cut_fill(design, Z, step=10.0)       # cubic metres
+```
+
+Use `grid()` rather than `evaluate()` for volumes: `evaluate()` samples in
+spline parameter space, so its cells are not all the same size.
+
 ## Repository layout
 
 ```
-src/pitmap/      package; core/ holds the interpolators
-data_gen.py          fetch a raw DEM tile -> data/raw (Parquet, optional CSV)
-preprocessing.py     subsample to sparse survey points -> data/processed
-notebooks/           analysis; outputs stripped before commit
+src/pitmap/          package; core/ holds the interpolators and volumes
+tests/               pytest suite
+notebooks/           worked examples; outputs stripped before commit
 data/                gitignored
 ```
 
@@ -73,6 +87,7 @@ conda activate conda_312
 make create_venv && source venv_pitmap/bin/activate
 make requirements
 make test
+make lint            # black --check, same as CI
 make help            # list all targets
 ```
 

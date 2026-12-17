@@ -79,6 +79,8 @@ class PolynomialSurface:
         return self
 
     def predict(self, xy) -> np.ndarray:
+        if not hasattr(self, "coef_"):
+            raise RuntimeError("call fit() before predict()")
         xy = _check_query(xy)
         return self._design(xy) @ self.coef_
 

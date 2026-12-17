@@ -1,5 +1,5 @@
 # Development environment for pitmap (runtime deps come from pyproject.toml)
--e .[kernel,nurbs,data,viz,dev]
+-e .[viz,dev]
 
 # Docs (mirrors docs/requirements.txt on the docs branch)
 sphinx>=7

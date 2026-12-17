@@ -77,6 +77,8 @@ class NURBSSurface:
     ):
         if order < 2:
             raise ValueError("order must be at least 2")
+        if grid_step <= 0:
+            raise ValueError("grid_step must be positive")
         self.order = int(order)
         self.grid_step = float(grid_step)
         self.base = base
@@ -161,6 +163,10 @@ class NURBSSurface:
 
         Returns (X, Y, Z) 2-D arrays. ``step`` is in parameter units, so 0.1
         gives ten samples per control-grid cell, the paper's example.
+
+        The returned X and Y are not evenly spaced (samples bunch up near the
+        edges of the control net), so do not pass this Z to ``prism_volume``
+        or ``cut_fill``. Use ``grid`` for volumes.
         """
         u = np.arange(0.0, self._ku[-1] + step / 2, step)
         v = np.arange(0.0, self._kv[-1] + step / 2, step)
@@ -168,4 +174,21 @@ class NURBSSurface:
         Z = self._eval_uv(U.ravel(), V.ravel()).reshape(U.shape)
         X = self._coord_of_param(u, self.x_axis_, self._ku)[None, :].repeat(v.size, 0)
         Y = self._coord_of_param(v, self.y_axis_, self._kv)[:, None].repeat(u.size, 1)
+        return X, Y, Z
+
+    def grid(self, step: float) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Sample the surface on an evenly spaced x, y grid.
+
+        ``step`` is in the units of ``xy`` and covers the extent of the control
+        net. Returns (X, Y, Z) 2-D arrays shaped like ``numpy.meshgrid``
+        output; Z can go straight into ``prism_volume(Z, ..., step=step)``.
+        """
+        if not hasattr(self, "ctrl_"):
+            raise RuntimeError("call fit() or fit_grid() before grid()")
+        if step <= 0:
+            raise ValueError("step must be positive")
+        x = np.arange(self.x_axis_[0], self.x_axis_[-1] + step / 2, step)
+        y = np.arange(self.y_axis_[0], self.y_axis_[-1] + step / 2, step)
+        X, Y = np.meshgrid(x, y)
+        Z = self.predict(np.column_stack([X.ravel(), Y.ravel()])).reshape(X.shape)
         return X, Y, Z

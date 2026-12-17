@@ -123,6 +123,7 @@ class SectorIDW:
         return self
 
     def _predict_one(self, q: np.ndarray) -> float:
+        """Reference per-node implementation, kept to test ``_predict_batch``."""
         assert self._tree is not None and self._xy is not None and self._z is not None
         scale = self._axis_scale()
         q_scaled = q * scale
@@ -192,7 +193,10 @@ class SectorIDW:
             num[has] += w[has] * self._z[idx_safe[rows[has], j[has]]]
             den[has] += w[has]
         covered = den > 0
-        out[covered] = num[covered] / den[covered]
+        # a node on a survey point has infinite weight (inf / inf); it is
+        # overwritten with the exact value just below
+        with np.errstate(invalid="ignore"):
+            out[covered] = num[covered] / den[covered]
 
         # a survey point exactly on the node wins outright
         hit_rows, hit_cols = np.where(valid & (d == 0.0))

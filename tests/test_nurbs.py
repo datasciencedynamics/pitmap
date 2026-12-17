@@ -71,3 +71,25 @@ def test_evaluate_shape():
 def test_too_few_control_points():
     with pytest.raises(ValueError):
         NURBSSurface(order=4).fit_grid(np.arange(3.0), np.arange(5.0), np.zeros((5, 3)))
+
+
+def test_grid_is_evenly_spaced_and_matches_predict():
+    xy, z = sample_survey_points(300, seed=1)
+    m = NURBSSurface(grid_step=50.0).fit(xy, z)
+    X, Y, Z = m.grid(step=10.0)
+    assert np.allclose(np.diff(X[0]), 10.0) and np.allclose(np.diff(Y[:, 0]), 10.0)
+    assert np.allclose(Z[3, 4], m.predict(np.array([[X[3, 4], Y[3, 4]]]))[0])
+
+
+def test_rejects_bad_steps():
+    with pytest.raises(ValueError):
+        NURBSSurface(grid_step=0.0)
+    xy, z = sample_survey_points(100, seed=2)
+    m = NURBSSurface(grid_step=100.0).fit(xy, z)
+    with pytest.raises(ValueError):
+        m.grid(step=-1.0)
+
+
+def test_grid_before_fit_raises():
+    with pytest.raises(RuntimeError):
+        NURBSSurface().grid(step=10.0)

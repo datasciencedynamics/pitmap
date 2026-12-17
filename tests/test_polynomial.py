@@ -48,3 +48,8 @@ def test_adequacy_keys(data):
     xy, z = data
     a = PolynomialSurface(1).fit(xy, z).adequacy()
     assert set(a) == {"r2", "variance_ratio", "lag1_autocorrelation"}
+
+
+def test_predict_before_fit_raises():
+    with pytest.raises(RuntimeError):
+        PolynomialSurface(2).predict(np.zeros((1, 2)))

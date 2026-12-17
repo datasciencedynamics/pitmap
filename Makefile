@@ -6,7 +6,6 @@ PROJECT_NAME = pitmap
 PYTHON_VERSION = 3.12
 PYTHON_INTERPRETER = python
 VENV_DIR = venv_pitmap
-DATA_DIR = data
 
 #################################################################################
 # ENVIRONMENT                                                                   #
@@ -23,18 +22,6 @@ requirements:
 	$(PYTHON_INTERPRETER) -m pip install -r requirements.txt
 
 #################################################################################
-# DATA                                                                          #
-#################################################################################
-
-## Fetch raw DEM tile into data/raw (no filtering here)
-data_gen:
-	$(PYTHON_INTERPRETER) data_gen.py --out-dir $(DATA_DIR)/raw
-
-## Subsample DEM into sparse survey-style points -> data/processed
-preprocess:
-	$(PYTHON_INTERPRETER) preprocessing.py --in-dir $(DATA_DIR)/raw --out-dir $(DATA_DIR)/processed
-
-#################################################################################
 # QUALITY                                                                       #
 #################################################################################
 
@@ -44,7 +31,11 @@ test:
 
 ## Format with black
 format:
-	$(PYTHON_INTERPRETER) -m black src tests *.py
+	$(PYTHON_INTERPRETER) -m black src tests
+
+## Check formatting without changing files (what CI runs)
+lint:
+	$(PYTHON_INTERPRETER) -m black --check src tests
 
 ## Strip notebook outputs before committing
 strip_notebooks:
@@ -65,4 +56,4 @@ help:
 	@echo "Available targets:"
 	@awk '/^## /{desc=substr($$0,4); next} /^[a-z_]+:/{split($$0,a,":"); printf "  \033[36m%-20s\033[0m %s\n", a[1], desc; desc=""}' $(MAKEFILE_LIST)
 
-.PHONY: create_venv requirements data_gen preprocess test format strip_notebooks clean help
+.PHONY: create_venv requirements test format lint strip_notebooks clean help
