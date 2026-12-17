@@ -1,0 +1,4 @@
+# Local docs build (CI installs main from ./src instead, see .github/workflows/docs.yml)
+# pitmap itself is needed because autodoc imports it and conf.py reads its version
+pitmap>=0.0.0a8
+-r docs/requirements.txt
