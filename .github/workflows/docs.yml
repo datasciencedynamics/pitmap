@@ -15,12 +15,12 @@ jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4            # this branch: docs source
-      - uses: actions/checkout@v4            # main: package source for autodoc
+      - uses: actions/checkout@v5            # this branch: docs source
+      - uses: actions/checkout@v5            # main: package source for autodoc
         with:
           ref: main
           path: src
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: |

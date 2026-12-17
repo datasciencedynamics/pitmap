@@ -1,6 +1,16 @@
 Changelog
 =========
 
+0.0.0a8
+-------
+
+- ``NURBSSurface.grid(step)``: the surface on an evenly spaced x, y grid, ready for ``prism_volume`` and ``cut_fill``. ``evaluate`` is documented as unsuitable for volumes.
+- ``NURBSSurface`` rejects a ``grid_step`` of zero or less.
+- ``PolynomialSurface.predict`` before ``fit`` raises ``RuntimeError``, like the other interpolators.
+- ``SectorIDW`` no longer warns when a node sits exactly on a survey point.
+- ``pitmap.__version__`` is read from the installed package.
+- Removed the unused ``kernel``, ``nurbs`` and ``data`` install extras.
+
 0.0.0a7
 -------
 

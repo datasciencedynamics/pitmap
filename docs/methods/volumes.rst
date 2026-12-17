@@ -22,5 +22,15 @@ is the same sum with the positive and negative heights separated.
    v = prism_volume(z_design, z_existing, step=30)     # between two surfaces
    cut, fill = cut_fill(z_design, z_existing, step=30)
 
+``step`` must be the actual spacing of the grid. For a NURBS surface, take
+the grid from ``NURBSSurface.grid(step)``, which is evenly spaced, and pass
+the same step here; ``NURBSSurface.evaluate`` is not evenly spaced and gives
+wrong volumes.
+
+.. code-block:: python
+
+   X, Y, Z = model.grid(step=30)
+   v = prism_volume(Z, datum, step=30)
+
 The 2020 paper found 30 m to be the practical grid step for this purpose:
 finer grids add nodes without changing the volume beyond survey noise.

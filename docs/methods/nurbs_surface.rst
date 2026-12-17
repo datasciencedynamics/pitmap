@@ -57,9 +57,16 @@ the pit itself. Pass a ``(ny, nx)`` array of positive weights.
    model = NURBSSurface(order=4, grid_step=30, base=SectorIDW(radius=250)).fit(xy, z)
    z_hat = model.predict(grid_xy)         # at arbitrary locations
    X, Y, Z = model.evaluate(step=0.1)     # sampled surface, ten samples per cell
+   X, Y, Z = model.grid(step=10)          # evenly spaced 10 m grid, for volumes
 
    # an existing grid as the control net, with one heavy node
    model = NURBSSurface(order=4).fit_grid(x_axis, y_axis, z_grid, weights=w)
+
+``evaluate`` samples in spline parameter space, the way the original system
+draws the surface, so its x and y spacing is uneven: samples bunch up near
+the edges of the control net. ``grid`` samples on an even x, y grid in the
+units of the survey points. Use ``grid`` whenever the result goes into
+``prism_volume`` or ``cut_fill``.
 
 Parameters
 ----------
