@@ -4,13 +4,10 @@ Getting Started
 Prerequisites
 -------------
 
-``pitmap`` requires Python 3.10 or higher. Its only required dependencies are
-``numpy`` (1.24+) and ``scipy`` (1.11+). Optional extras:
+``pitmap`` requires Python 3.8 or higher. Its only required dependencies are
+``numpy`` (1.20+) and ``scipy`` (1.8+). Optional extra:
 
-- ``pitmap[kernel]`` adds scikit-learn for the kernel interpolator
-- ``pitmap[nurbs]`` adds geomdl for the NURBS surface
-- ``pitmap[data]`` adds pandas, pyarrow, rasterio and typer for the data scripts
-- ``pitmap[viz]`` adds matplotlib
+- ``pitmap[viz]`` adds matplotlib, used by the example notebooks
 
 Installation
 ------------
