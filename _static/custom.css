@@ -3,3 +3,12 @@
 .wy-side-nav-search > a { padding: 0; margin: 0; }
 .wy-side-nav-search > a img.logo { width: 100%; max-width: 270px; margin: 0 auto; }
 .wy-side-nav-search input[type=text] { border-color: #d3d1c7; }
+
+/* logo: no right-click "Save image", no drag to desktop, no selection.
+   pointer-events: none hands clicks to the parent link, so it still goes home. */
+.wy-side-nav-search > a img.logo {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
