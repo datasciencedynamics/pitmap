@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pitmap.core.polynomial &mdash; pitmap 0.0.0a7 documentation</title>
+  <title>pitmap.core.polynomial &mdash; pitmap 0.0.0a8 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7e52a260" />
@@ -14,7 +14,7 @@
     <link rel="shortcut icon" href="../../../_static/favicon.svg"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=db34cc2a"></script>
+      <script src="../../../_static/documentation_options.js?v=332e6fe8"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -134,6 +134,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.fit"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.fit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.predict"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.predict()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.evaluate"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.grid"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.grid()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -154,6 +155,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../about/contributors.html">Contributors/Maintainers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../about/changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../about/changelog.html#a8">0.0.0a8</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../about/changelog.html#a7">0.0.0a7</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../about/changelog.html#a6">0.0.0a6</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../about/changelog.html#a5">0.0.0a5</a></li>
@@ -279,6 +281,8 @@
 <div class="viewcode-block" id="PolynomialSurface.predict">
 <a class="viewcode-back" href="../../../api/polynomial.html#pitmap.core.polynomial.PolynomialSurface.predict">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xy</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"coef_"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"call fit() before predict()"</span><span class="p">)</span>
         <span class="n">xy</span> <span class="o">=</span> <span class="n">_check_query</span><span class="p">(</span><span class="n">xy</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_design</span><span class="p">(</span><span class="n">xy</span><span class="p">)</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">coef_</span></div>
 

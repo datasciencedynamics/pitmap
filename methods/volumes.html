@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prism volumes &mdash; pitmap 0.0.0a7 documentation</title>
+  <title>Prism volumes &mdash; pitmap 0.0.0a8 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7e52a260" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/favicon.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=db34cc2a"></script>
+      <script src="../_static/documentation_options.js?v=332e6fe8"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -138,6 +138,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.fit"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.fit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.predict"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.predict()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.evaluate"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.grid"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.grid()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -158,6 +159,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../about/contributors.html">Contributors/Maintainers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../about/changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a8">0.0.0a8</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a7">0.0.0a7</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a6">0.0.0a6</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a5">0.0.0a5</a></li>
@@ -210,6 +212,14 @@ is the same sum with the positive and negative heights separated.</p>
 <span class="n">v</span> <span class="o">=</span> <span class="n">prism_volume</span><span class="p">(</span><span class="n">z_grid</span><span class="p">,</span> <span class="n">datum</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>            <span class="c1"># above a datum level</span>
 <span class="n">v</span> <span class="o">=</span> <span class="n">prism_volume</span><span class="p">(</span><span class="n">z_design</span><span class="p">,</span> <span class="n">z_existing</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>     <span class="c1"># between two surfaces</span>
 <span class="n">cut</span><span class="p">,</span> <span class="n">fill</span> <span class="o">=</span> <span class="n">cut_fill</span><span class="p">(</span><span class="n">z_design</span><span class="p">,</span> <span class="n">z_existing</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">step</span></code> must be the actual spacing of the grid. For a NURBS surface, take
+the grid from <code class="docutils literal notranslate"><span class="pre">NURBSSurface.grid(step)</span></code>, which is evenly spaced, and pass
+the same step here; <code class="docutils literal notranslate"><span class="pre">NURBSSurface.evaluate</span></code> is not evenly spaced and gives
+wrong volumes.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">step</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">prism_volume</span><span class="p">(</span><span class="n">Z</span><span class="p">,</span> <span class="n">datum</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The 2020 paper found 30 m to be the practical grid step for this purpose:

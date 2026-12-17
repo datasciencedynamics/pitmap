@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NURBS surface &mdash; pitmap 0.0.0a7 documentation</title>
+  <title>NURBS surface &mdash; pitmap 0.0.0a8 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7e52a260" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/favicon.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=db34cc2a"></script>
+      <script src="../_static/documentation_options.js?v=332e6fe8"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -137,6 +137,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#pitmap.core.nurbs.NURBSSurface.fit"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.fit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pitmap.core.nurbs.NURBSSurface.predict"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.predict()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pitmap.core.nurbs.NURBSSurface.evaluate"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pitmap.core.nurbs.NURBSSurface.grid"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.grid()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -157,6 +158,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../about/contributors.html">Contributors/Maintainers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../about/changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a8">0.0.0a8</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a7">0.0.0a7</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a6">0.0.0a6</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a5">0.0.0a5</a></li>
@@ -262,6 +264,26 @@ output. NaN nodes are filled from their nearest finite node.</p>
 <dd><p>Sample the surface on a parameter grid with the given step.</p>
 <p>Returns (X, Y, Z) 2-D arrays. <code class="docutils literal notranslate"><span class="pre">step</span></code> is in parameter units, so 0.1
 gives ten samples per control-grid cell, the paper’s example.</p>
+<p>The returned X and Y are not evenly spaced (samples bunch up near the
+edges of the control net), so do not pass this Z to <code class="docutils literal notranslate"><span class="pre">prism_volume</span></code>
+or <code class="docutils literal notranslate"><span class="pre">cut_fill</span></code>. Use <code class="docutils literal notranslate"><span class="pre">grid</span></code> for volumes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Tuple" title="(in Python v3.15)"><em>Tuple</em></a>[<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pitmap.core.nurbs.NURBSSurface.grid">
+<span class="sig-name descname"><span class="pre">grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pitmap/core/nurbs.html#NURBSSurface.grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pitmap.core.nurbs.NURBSSurface.grid" title="Link to this definition"></a></dt>
+<dd><p>Sample the surface on an evenly spaced x, y grid.</p>
+<p><code class="docutils literal notranslate"><span class="pre">step</span></code> is in the units of <code class="docutils literal notranslate"><span class="pre">xy</span></code> and covers the extent of the control
+net. Returns (X, Y, Z) 2-D arrays shaped like <code class="docutils literal notranslate"><span class="pre">numpy.meshgrid</span></code>
+output; Z can go straight into <code class="docutils literal notranslate"><span class="pre">prism_volume(Z,</span> <span class="pre">...,</span> <span class="pre">step=step)</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>step</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>)</p>

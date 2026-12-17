@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NURBS surface &mdash; pitmap 0.0.0a7 documentation</title>
+  <title>NURBS surface &mdash; pitmap 0.0.0a8 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7e52a260" />
@@ -15,7 +15,7 @@
     <link rel="shortcut icon" href="../_static/favicon.svg"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=db34cc2a"></script>
+      <script src="../_static/documentation_options.js?v=332e6fe8"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -138,6 +138,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.fit"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.fit()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.predict"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.predict()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.evaluate"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.evaluate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/nurbs.html#pitmap.core.nurbs.NURBSSurface.grid"><code class="docutils literal notranslate"><span class="pre">NURBSSurface.grid()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -158,6 +159,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../about/contributors.html">Contributors/Maintainers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../about/changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a8">0.0.0a8</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a7">0.0.0a7</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a6">0.0.0a6</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../about/changelog.html#a5">0.0.0a5</a></li>
@@ -236,11 +238,17 @@ the pit itself. Pass a <code class="docutils literal notranslate"><span class="p
 <span class="n">model</span> <span class="o">=</span> <span class="n">NURBSSurface</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">grid_step</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="n">SectorIDW</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">250</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">xy</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
 <span class="n">z_hat</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">grid_xy</span><span class="p">)</span>         <span class="c1"># at arbitrary locations</span>
 <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">step</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>     <span class="c1"># sampled surface, ten samples per cell</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">step</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>          <span class="c1"># evenly spaced 10 m grid, for volumes</span>
 
 <span class="c1"># an existing grid as the control net, with one heavy node</span>
 <span class="n">model</span> <span class="o">=</span> <span class="n">NURBSSurface</span><span class="p">(</span><span class="n">order</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">fit_grid</span><span class="p">(</span><span class="n">x_axis</span><span class="p">,</span> <span class="n">y_axis</span><span class="p">,</span> <span class="n">z_grid</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">evaluate</span></code> samples in spline parameter space, the way the original system
+draws the surface, so its x and y spacing is uneven: samples bunch up near
+the edges of the control net. <code class="docutils literal notranslate"><span class="pre">grid</span></code> samples on an even x, y grid in the
+units of the survey points. Use <code class="docutils literal notranslate"><span class="pre">grid</span></code> whenever the result goes into
+<code class="docutils literal notranslate"><span class="pre">prism_volume</span></code> or <code class="docutils literal notranslate"><span class="pre">cut_fill</span></code>.</p>
 </section>
 <section id="parameters">
 <h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
